@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d12">
+<title>Свет внутри</title>
+<meta name="claude:search" content="Бесплатное приложение первой помощи себе после болезненного расставания: женская фигура из тонкой линии светится всё ярче от маленьких шагов заботы о себе, кнопка первой помощи с дыхательным кругом и выговориться вслух, карточки поддержки (апатия, тело, дыхание, еда, лицо после слёз, ритуал отпускания), блокнот и счётчик дней без контакта с календарём. Тёмный нежный дизайн со звёздами. Похоже на трекер привычек и дневник восстановления.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="description" content="Бесплатное приложение первой помощи себе после расставания. Дыхание, маленькие шаги заботы о себе, блокнот и дни без контакта.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Свет внутри">
+<meta property="og:description" content="Первая помощь себе после расставания. Бесплатно.">
+<meta property="og:image" content="https://yakoboza.github.io/svet-vnutri/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yakoboza.github.io/svet-vnutri/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#100d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Свет внутри">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;500&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#100d12;--ink:#f3ecef;--mute:#a99ca5;
+--deep:#17121a;--deepink:#f3ecef;--leaf:#9fd1b0;--pink:#ff8fb0;--amber:#f0c070;
+--card:#1c1720;--line:#2e2532;--glow:#2c1a28;
+--serif:"Cormorant Garamond",Georgia,serif}
+body,header,button,textarea,input,dialog{transition:background-color 1.5s,color 1.5s,border-color 1.5s}
+*{box-sizing:border-box;min-width:0}
+body{font-variant-numeric:lining-nums;margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-family:var(--serif);font-weight:300;line-height:1.1}
+h2{font-size:32px;margin-bottom:6px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{background:radial-gradient(ellipse at 50% 62%,var(--glow),var(--bg) 62%);color:var(--deepink);padding:36px 0 28px;text-align:center}
+.hero{display:flex;flex-direction:column;align-items:center}
+.sub{font-size:14px;color:var(--mute);letter-spacing:.02em}
+.big{font-family:var(--serif);font-weight:300;font-size:clamp(96px,26vw,150px);line-height:1;margin:4px 0 6px;font-variant-numeric:lining-nums}
+.meta{font-size:14px;color:var(--mute)}
+.meta b{font-weight:500;color:var(--deepink);font-variant-numeric:lining-nums}
+.brand{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1.1;margin-top:6px}
+.care{width:100%;max-width:420px;margin:0 auto;text-align:center;min-width:0}
+.carehead{font-family:Jost,Manrope,sans-serif;font-weight:300;font-size:15px;letter-spacing:.08em;text-transform:lowercase;color:var(--pink);margin:0 0 10px}
+#careBtns{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:repeat(2,auto);gap:8px;justify-content:start;overflow-x:auto;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 40px),transparent)}
+#careBtns::-webkit-scrollbar{display:none}
+#careBtns button{font-size:14px;padding:8px 14px;white-space:nowrap}
+#careBtns .add{border-style:dashed;color:var(--pink)}
+#careForm{display:flex;gap:8px;max-width:420px;margin:10px auto 0}
+#careForm input{flex:1;min-width:0}
+#careForm[hidden]{display:none}
+.swipe{font-size:12px;color:var(--mute);margin:2px 0 0;letter-spacing:.04em}
+#careBtns .on{border-color:#e3a13c;background:color-mix(in srgb,#f2b24a 16%,transparent)}
+#careBtns .on::before{content:"✦ ";color:#e3a13c}
+.carenote{font-size:13px;margin:12px 0 0}
+.nchero{display:flex;flex-direction:column;align-items:center;margin:8px 0 18px}
+.nc .carehead{text-align:center}
+#stage{font-family:Jost,Manrope,sans-serif;font-weight:200;font-size:30px;letter-spacing:.08em;text-transform:lowercase;line-height:1.2;color:var(--pink);margin-top:10px}
+svg#plant{width:100%;max-width:300px;max-height:440px;margin:6px 0 10px}
+button{font:inherit;font-weight:400;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--pink);outline-offset:3px}
+.today{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#todayBtns button{font-size:15px;padding:10px 16px}
+#todayBtns button::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:9px;vertical-align:1px;background:var(--c)}
+.b-ok{--c:var(--leaf)}.b-hard{--c:var(--amber)}.b-slip{--c:var(--pink)}
+#todayBtns .on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.b-sos{border:0;font-family:var(--serif);font-style:italic;font-size:21px;color:var(--pink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;margin-top:10px}
+.b-ok,.b-hard,.b-slip{color:var(--deepink)}
+#saved{font-size:12px;color:var(--mute);margin-top:10px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
+.stat{text-align:center;padding:0 6px}
+.stat+.stat{border-left:1px solid var(--line)}
+@media(max-width:520px){.stat:nth-child(3){border-left:0}}
+.stat b{display:block;font-family:var(--serif);font-weight:300;font-size:46px;line-height:1}
+.stat span{color:var(--mute);font-size:13px;line-height:1.3;display:block;margin-top:6px}
+.steps{display:flex;margin-top:30px;position:relative}
+.steps::before{content:"";position:absolute;left:7%;right:7%;top:5px;height:1px;background:var(--line)}
+.step{flex:1;text-align:center;font-size:12px;color:var(--mute);position:relative}
+.step::before{content:"";display:block;width:11px;height:11px;border-radius:50%;margin:0 auto 8px;border:1px solid var(--mute);background:var(--bg)}
+.step.done{color:var(--ink)}.step.done::before{background:var(--pink);border-color:var(--pink)}
+.step.next::before{border-color:var(--pink);box-shadow:0 0 0 4px color-mix(in srgb,var(--pink) 20%,transparent)}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.calhead button{border:0;font-size:22px;padding:4px 14px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{text-align:center;font-size:12px;color:var(--mute);padding-bottom:4px}
+.day{aspect-ratio:1;border-radius:50%;border:0;padding:0;min-height:40px;font-size:15px;position:relative;font-family:var(--serif);font-size:19px}
+.day .ring{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);pointer-events:none;overflow:visible}
+.day .ring path{fill:none;stroke:var(--leaf);stroke-width:.8;stroke-linecap:round;opacity:.8}
+.day.hard .ring path{stroke:var(--amber)}
+.day.slip{color:var(--mute);isolation:isolate}
+.day.slip::before{content:"";position:absolute;inset:13%;border-radius:50%;background:color-mix(in srgb,var(--bg) 45%,#000);z-index:-1}
+.day.fresh .ring path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease-out forwards}
+.pop{animation:pop .9s ease-out}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.75;transform:scale(.82) rotate(12deg)}}
+@keyframes starIn{0%{opacity:0;transform:scale(.2) rotate(-60deg)}70%{opacity:1;transform:scale(1.2) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+#plant .spk{transform-box:fill-box;transform-origin:center;animation:twinkle 3.6s ease-in-out infinite}
+#plant .spk.new{animation:starIn 1.4s ease-out .4s both,twinkle 3.6s ease-in-out 1.8s infinite}
+#plant .star{transform-box:fill-box;transform-origin:center;animation:starIn 1.6s ease-out .6s both,twinkle 3.2s ease-in-out 2.2s infinite}
+.back{font-family:var(--serif);font-style:italic;font-size:17px;color:#e3a13c;margin:8px 0 0;text-align:center}
+@media(prefers-reduced-motion:reduce){#plant .star,#plant .spk{animation:none}}
+@keyframes pop{30%{transform:scale(1.08);text-shadow:0 0 28px var(--pink)}}
+@media(prefers-reduced-motion:reduce){.day.fresh .ring path{animation:none;stroke-dasharray:none}.pop{animation:none}}
+.day.now{text-decoration:underline;text-underline-offset:5px;font-style:italic}
+.day.note::after{content:"";position:absolute;bottom:5px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:currentColor}
+.day:disabled{opacity:.3;cursor:default}
+.key{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute);margin-top:16px}
+.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+textarea,input{font:inherit;font-size:16px;width:100%;padding:10px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink)}
+textarea{min-height:90px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:12px}
+ul.reasons{list-style:none;padding:0;margin:14px 0}
+ul.reasons li{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.35;padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row input{flex:1 1 200px}
+.x{min-height:32px;padding:2px 12px;font-family:Manrope,sans-serif;font-style:normal;font-size:12px;color:var(--mute);border:0}
+dialog{border:1px solid var(--line);border-radius:22px;padding:26px;max-width:520px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+dialog .today{justify-content:flex-start}
+#dlgBtns button::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--c,var(--line))}
+#dlgBtns .on{border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 14%,transparent)}
+.muted{color:var(--mute);font-size:14px}
+footer{padding:28px 0 48px;text-align:center}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:14px}
+.pf{text-align:center;padding-bottom:6px}
+.pf .ln{opacity:.45}.pf.done .ln{opacity:.75}.pf.cur .ln{opacity:1}
+.pf b,.pf span{opacity:.55}.pf.cur b,.pf.cur span{opacity:1}
+.pf.cur b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pf.cur b{color:var(--pink)}
+.pf svg{width:100%;height:auto;display:block;overflow:visible}
+.pf b{display:block;font-family:Jost,Manrope,sans-serif;font-weight:300;text-transform:lowercase;letter-spacing:.03em;font-size:clamp(11px,3.1vw,14px);line-height:1.2;margin-top:6px}.pf span{font-size:11px;color:var(--mute)}
+#sosDlg{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0;box-sizing:border-box;overflow-y:auto;padding:0 max(22px,calc((100% - 520px)/2)) 40px}
+.backbtn{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;margin:0 -8px 4px;padding:14px 8px 10px;border:0;border-radius:0;background:var(--bg);color:var(--mute);font:300 15px Jost,Manrope,sans-serif;letter-spacing:.06em;cursor:pointer;width:calc(100% + 16px)}
+.backbtn::before{content:"";width:12px;height:12px;border-left:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:rotate(45deg);margin-left:8px}
+.backbtn:hover{color:var(--ink)}
+#sosDlg h2{font-size:34px;margin:4px 0 8px;text-align:center}
+#sosDlg .lead{text-align:center;margin:0 0 18px}
+.sosfig{width:86px;margin:0 auto}
+#sosDlg .sosfig{width:96px;position:relative;display:grid}
+#sosFig>div,#sosFig2>div{grid-area:1/1;transition:opacity 5s ease-in-out}
+#sosFig .p1,#sosFig2 .p1{opacity:0}
+#sosFig.up .p0,#sosFig2.up .p0{opacity:0}
+#sosFig.up .p1,#sosFig2.up .p1{opacity:1}
+.endfig{text-align:center;margin:26px 0 6px;animation:fadeIn 1.2s ease-out}
+.endfig[hidden]{display:none}
+.endfig{position:relative}
+#endSky{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:100vw;height:calc(100% + 30px);pointer-events:none;z-index:2}
+#endSky path{transform-box:fill-box;transform-origin:center;animation:twinkle 3.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#endSky path{animation:none}}
+.endfig .sosfig{width:110px;margin:0 auto;display:grid;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,#ff8fb0 18%,transparent),transparent 70%)}
+.endfig p{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--deepink);margin:8px 0 0;opacity:0;transition:opacity 1.5s ease-in}
+.endfig.done p{opacity:1}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sostop{position:relative;display:flex;justify-content:center;padding:14px 0 4px;background:radial-gradient(ellipse 60% 70% at 50% 55%,color-mix(in srgb,#ff8fb0 16%,transparent),transparent 70%)}
+#sosSparks{position:absolute;top:0;left:0;width:100%;height:340px;pointer-events:none;z-index:2}
+#sosDlg>*:not(#sosSparks){position:relative;z-index:1}
+#sosDlg>#sosBack{position:sticky;z-index:2}
+#sosSparks path{transform-box:fill-box;transform-origin:center;animation:twinkle 3.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#sosSparks path{animation:none}}
+.sosfig svg{width:100%;height:auto;display:block;overflow:visible}
+#sosDlg .reasons li{font-size:19px}
+#sosDlg label[for]{display:block;margin:18px 0 8px}
+.timer{font-family:Jost,Manrope,sans-serif;font-weight:200;font-size:56px;letter-spacing:.04em;text-align:center;margin:18px 0 10px;line-height:1}
+#sosDlg .today{justify-content:center;margin-top:8px}
+.b-done{border-color:var(--pink);color:var(--pink)}
+@media(prefers-reduced-motion:no-preference){#plant.draw .b path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s ease-out forwards}#plant.draw .t{opacity:0;animation:fade 1s 2.2s forwards}}
+@keyframes fade{to{opacity:1}}
+.ql{display:block;text-wrap:balance}
+.quote{text-wrap:balance;font-family:var(--serif);font-style:italic;font-weight:300;font-size:18px;line-height:1.45;color:var(--deepink);opacity:.85;max-width:360px;margin:0 auto 20px}
+.view[hidden]{display:none}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.first{min-height:calc(100svh - 78px - 36px - env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:100%;position:relative;padding-bottom:28px;box-sizing:border-box}
+.first #plant{flex:1 1 auto;min-height:0;max-height:52svh}
+.more{position:absolute;bottom:6px;left:50%;width:10px;height:10px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute);transform:translateX(-50%) rotate(45deg);opacity:.6;animation:hint 2.4s ease-in-out infinite}
+@keyframes hint{0%,100%{translate:0 0}50%{translate:0 5px}}
+@media(prefers-reduced-motion:reduce){.more{animation:none}}
+.care{padding-top:56px}
+#plant .guide{cursor:pointer;outline:none}
+#plant .guide .gh{transform-box:fill-box;transform-origin:center;animation:gpulse 2.6s ease-in-out infinite}
+#plant .guide:focus-visible .gh{stroke:#fff;stroke-width:.8}
+#plant .gtxt{font:300 11px Jost,Manrope,sans-serif;letter-spacing:.08em;fill:#ffe1a6}
+@keyframes gpulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){#plant .guide .gh{animation:none}}
+#sparkDlg{text-align:center}
+#sparkDlg h2{font-size:30px;margin:6px 0 10px}
+#sparkDlg p{margin:0 0 12px}
+#sparkDlg .today{justify-content:center;margin-top:16px}
+.sparkic{width:34px;height:34px;margin:0 auto;background:radial-gradient(circle,#fff6dc 0 18%,#ffe1a6 30%,transparent 70%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.sparkhint{font-size:13px;color:var(--mute);margin-top:2px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+nav.tabs a{flex:1;max-width:150px;text-align:center;color:var(--mute);text-decoration:none;font-family:Jost,Manrope,sans-serif;font-weight:300;letter-spacing:.04em;font-size:15px;padding:12px 4px;border-radius:999px;min-height:44px}
+nav.tabs a[aria-current]{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+dialog h2:focus{outline:none}
+nav.tabs a:focus-visible{outline:1px solid var(--pink)}
+.pagehead{text-align:center;padding:40px 0 10px}
+.pagehead h1{font-size:44px}
+.pagehead p{color:var(--mute);max-width:460px;margin:10px auto 0}
+.motto{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.35;text-align:center;margin:18px auto 30px;max-width:440px}
+.bigbtn{display:block;margin:22px auto 8px;font-family:Jost,Manrope,sans-serif;font-weight:300;font-size:19px;letter-spacing:.04em;padding:14px 30px;border-color:var(--pink);color:var(--pink)}
+details.card{border-top:1px solid var(--line)}
+details.card:last-of-type{border-bottom:1px solid var(--line)}
+details.card summary{list-style:none;cursor:pointer;padding:20px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:44px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary b{font-family:var(--serif);font-weight:300;font-size:27px;line-height:1.15}
+details.card summary span{color:var(--mute);font-size:13px;text-align:right;margin-left:auto}
+details.card summary::after{content:"+";font-family:Jost,sans-serif;font-weight:200;font-size:26px;color:var(--mute);line-height:1}
+details.card[open] summary::after{content:"–"}
+details.card .body{padding:0 2px 24px}
+details.card h3{font-family:Jost,Manrope,sans-serif;font-weight:300;font-size:15px;letter-spacing:.04em;text-transform:lowercase;color:var(--pink);margin:18px 0 6px}
+details.card ol,details.card ul{padding-left:20px;margin:6px 0}
+details.card li{margin:6px 0}
+blockquote{margin:6px 0 10px;padding:0 0 0 16px;border-left:1px solid var(--pink);font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.45}
+.note{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:12px 0}
+.warn{border:1px solid var(--amber);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:15px}
+.warn b{color:var(--amber);font-weight:500}
+.breath{text-align:center;margin:14px 0}
+.orb{width:130px;height:130px;margin:6px auto;border-radius:50%;background:radial-gradient(circle,#fffaf3 0,#ffd0dd 30%,color-mix(in srgb,#ff8fb0 40%,transparent) 55%,transparent 70%);transform:scale(.55)}
+.breath.run .orb{animation:br 10s ease-in-out infinite}
+@keyframes br{0%{transform:scale(.55)}40%{transform:scale(1)}100%{transform:scale(.55)}}
+.breath .lbl{font-family:Jost,Manrope,sans-serif;font-weight:200;font-size:22px;letter-spacing:.05em;margin:4px 0}
+.breath .el{margin:0 0 8px;min-height:1.4em}
+.daily{display:block;max-width:420px;margin:18px auto 0;padding:14px 18px;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--deepink);text-align:left}
+.daily small{display:block;font-family:Jost,Manrope,sans-serif;font-weight:300;letter-spacing:.04em;color:var(--pink);font-size:13px}
+.daily b{font-family:var(--serif);font-weight:400;font-size:22px;display:block;line-height:1.2;margin:2px 0}
+.daily span{font-size:14px;color:var(--mute)}
+.ventrow{display:flex;gap:14px;align-items:center;margin:14px 0 12px}
+.ventrow textarea{flex:1;min-width:0;min-height:96px;margin:0}
+.mic{display:flex;flex-direction:column;align-items:center;flex:none;width:74px}
+#micBtn{width:60px;height:60px;border-radius:50%;padding:0;display:grid;place-items:center;border:1px solid var(--pink);background:transparent;color:var(--pink)}
+#micBtn[hidden]{display:none}
+#micBtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+#micBtn.on{background:color-mix(in srgb,var(--pink) 18%,transparent);animation:micp 1.6s ease-in-out infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pink) 45%,transparent)}50%{box-shadow:0 0 0 14px transparent}}
+@media(prefers-reduced-motion:reduce){#micBtn.on{animation:none}}
+.howmic{text-align:left;font-size:14px;line-height:1.5;border:1px dashed var(--line);border-radius:16px;padding:12px 16px;margin:12px 0 0;width:100%;box-sizing:border-box}
+.howmic[hidden]{display:none}
+.howmic ol{margin:6px 0 6px;padding-left:20px}
+.howmic li{margin:3px 0}
+.howmic svg{width:15px;height:15px;vertical-align:-2px;fill:none;stroke:var(--pink);stroke-width:1.6;stroke-linecap:round}
+.howmic small{color:var(--mute);font-size:12px}
+#micState{font-size:11px;line-height:1.3;margin:6px 0 0;text-align:center;min-height:1em}
+.facelink{text-align:center;margin:22px 0 26px;font-size:14px}
+.facelink a{color:var(--pink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--pink) 40%,transparent)}
+.donow{font-family:Jost,Manrope,sans-serif;font-weight:500;font-size:22px;letter-spacing:.18em;color:var(--pink);text-align:center;margin:26px 0 4px}
+.ventmsg{font-size:12px;text-align:right;margin:-4px 0 0;min-height:1em}
+.why1{font-size:13px;text-align:center;max-width:340px;margin:4px auto 16px}
+.checks{list-style:none;padding:0;margin:8px 0 14px}
+.checks li{padding:6px 0}
+.checks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.checks input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#ff8fb0;padding:0;border:0}
+.checks input:checked+span{color:var(--mute)}
+.checks input:checked+span .ct{text-decoration:line-through;text-decoration-thickness:1px}
+.checks .why{display:block;font-size:13px;line-height:1.5;color:var(--mute);margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{font-size:14px;padding:8px 14px;min-height:40px}
+.chips button.on{border-color:var(--pink);color:var(--pink)}
+.prompt{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.3;margin:16px 0 10px}
+#jText{min-height:180px}
+.entries{list-style:none;padding:0;margin:10px 0}
+.entries li{border-bottom:1px solid var(--line);padding:14px 0}
+.entries time{font-family:Jost,Manrope,sans-serif;font-weight:300;font-size:13px;color:var(--pink);letter-spacing:.04em}
+.entries p{white-space:pre-wrap;margin:6px 0 0}
+#springSvg{width:100%;max-width:560px;display:block;margin:10px auto}
+.spring-status{text-align:center;font-family:Jost,Manrope,sans-serif;font-weight:200;font-size:26px;letter-spacing:.04em;margin:6px 0}
+.petal-next{animation:pn 2.4s ease-in-out infinite}
+@keyframes pn{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.breath.run .orb,.petal-next{animation:none}.breath.run .orb{transform:scale(.85)}}
+
+@media(prefers-reduced-motion:no-preference){.rays{animation:pulse 5s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+body{background:radial-gradient(60% 900px at 85% 1300px,rgba(255,143,176,.10),transparent 70%),radial-gradient(70% 1000px at 10% 2300px,rgba(255,179,154,.09),transparent 70%),radial-gradient(70% 1000px at 90% 3300px,rgba(255,143,176,.10),transparent 70%),radial-gradient(80% 1100px at 30% 4300px,rgba(255,179,154,.09),transparent 70%),linear-gradient(180deg,var(--bg) 0,#150f17 40%,#1d1320 100%);background-color:var(--bg)}
+body::before{content:'';position:absolute;left:0;right:0;top:90vh;bottom:0;pointer-events:none;z-index:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' fill='%23fbe7ee'><path d='M131 92.4Q131 94 132.9 94Q131 94 131 95.6Q131 94 129.7 94Q131 94 131 92.4Z' opacity='0.18'/><path d='M325 58.9Q325 61 326.9 61Q325 61 325 62.1Q325 61 323.7 61Q325 61 325 58.9Z' opacity='0.25'/><path d='M20 259.3Q20 261 21.2 261Q20 261 20 262.5Q20 261 18.0 261Q20 261 20 259.3Z' opacity='0.25'/><path d='M40 253.9Q40 255 42.0 255Q40 255 40 257.1Q40 255 38.8 255Q40 255 40 253.9Z' opacity='0.25'/><path d='M251 347.4Q251 349 252.5 349Q251 349 251 350.6Q251 349 249.3 349Q251 349 251 347.4Z' opacity='0.45'/><path d='M24 133.4Q24 135 26.3 135Q24 135 24 137.4Q24 135 22.3 135Q24 135 24 133.4Z' opacity='0.32'/><path d='M168 321.6Q168 324 170.9 324Q168 324 168 326.4Q168 324 166.1 324Q168 324 168 321.6Z' opacity='0.25'/><path d='M45 340.0Q45 342 47.2 342Q45 342 45 344.0Q45 342 43.2 342Q45 342 45 340.0Z' opacity='0.32'/><path d='M43 423.5Q43 425 44.6 425Q43 425 43 426.7Q43 425 41.4 425Q43 425 43 423.5Z' opacity='0.25'/><path d='M199 316.3Q199 319 201.0 319Q199 319 199 321.1Q199 319 196.2 319Q199 319 199 316.3Z' opacity='0.45'/><path d='M233 270.0Q233 272 235.8 272Q233 272 233 274.8Q233 272 231.0 272Q233 272 233 270.0Z' opacity='0.25'/><path d='M315 415.4Q315 417 316.8 417Q315 417 315 419.4Q315 417 312.8 417Q315 417 315 415.4Z' opacity='0.18'/><path d='M229 312.5Q229 315 231.4 315Q229 315 229 317.3Q229 315 226.6 315Q229 315 229 312.5Z' opacity='0.45'/><path d='M117 581.7Q117 583 118.9 583Q117 583 117 584.9Q117 583 115.7 583Q117 583 117 581.7Z' opacity='0.45'/><path d='M69 203.6Q69 207 72.5 207Q69 207 69 210.0Q69 207 66.1 207Q69 207 69 203.6Z' opacity='0.45'/><path d='M20 396.8Q20 399 22.7 399Q20 399 20 401.6Q20 399 17.9 399Q20 399 20 396.8Z' opacity='0.32'/><path d='M276 352.5Q276 356 279.4 356Q276 356 276 358.9Q276 356 273.0 356Q276 356 276 352.5Z' opacity='0.18'/><path d='M333 559.2Q333 562 335.8 562Q333 562 333 565.6Q333 562 329.4 562Q333 562 333 559.2Z' opacity='0.18'/><path d='M29 415.7Q29 419 31.9 419Q29 419 29 422.1Q29 419 25.5 419Q29 419 29 415.7Z' opacity='0.32'/><path d='M284 526.0Q284 528 286.9 528Q284 528 284 530.8Q284 528 282.1 528Q284 528 284 526.0Z' opacity='0.18'/><path d='M372 213.1Q372 215 373.5 215Q372 215 372 216.3Q372 215 370.3 215Q372 215 372 213.1Z' opacity='0.45'/><path d='M28 456.3Q28 458 30.0 458Q28 458 28 460.3Q28 458 26.0 458Q28 458 28 456.3Z' opacity='0.25'/></svg>") repeat;opacity:.9}
+body{position:relative}
+
+/* светлые карточки разделов */
+main section{border:1px solid rgba(255,143,176,.28);border-radius:24px;padding:26px 16px;margin:22px 0;
+ background:radial-gradient(120% 80% at 100% 0,rgba(255,143,176,.12),transparent 60%),radial-gradient(100% 70% at 0 100%,rgba(255,190,160,.08),transparent 60%),rgba(36,22,34,.55);
+ box-shadow:0 0 0 1px rgba(255,143,176,.05),0 10px 40px -12px rgba(255,120,160,.28);position:relative;z-index:1}
+main section>h2::after{content:'';display:inline-block;width:30px;height:15px;margin-left:10px;vertical-align:4px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'><g fill='%23ffc4b0'><path d='M8 2Q8 10 16 10Q8 10 8 18Q8 10 0 10Q8 10 8 2Z'/><path d='M28 6Q28 11 33 11Q28 11 28 16Q28 11 23 11Q28 11 28 6Z' opacity='.6'/><path d='M37 1Q37 4 40 4Q37 4 37 7Q37 4 34 4Q37 4 37 1Z' opacity='.45'/></g></svg>") no-repeat center/contain}
+.reasons li.empty{display:block;list-style:none;text-align:center;padding:18px 10px 6px;border:0}
+.empty .tw{transform-box:fill-box;transform-origin:center}.empty svg{width:120px;height:54px;display:block;margin:0 auto 8px}
+.empty p{margin:0;font-family:var(--serif);font-size:21px;line-height:1.3;color:#f3dbe4}
+.empty small{display:block;margin-top:8px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.empty .tw{animation:twinkle 3.2s ease-in-out infinite}.empty .tw:nth-child(2){animation-delay:1s}.empty .tw:nth-child(3){animation-delay:2s}}
+main section:has(#path){padding-inline:8px}main section:has(#path)>h2,main section:has(#path)>p{padding-inline:8px}
+.rwrap{position:relative;flex:1 1 200px;display:flex}.rwrap input{flex:1;caret-color:#ff8fb0}
+.caret{position:absolute;left:2px;top:50%;width:2px;height:24px;margin-top:-12px;border-radius:2px;background:#ff8fb0;box-shadow:0 0 8px #ff8fb0;animation:blink 1.1s steps(1) infinite;pointer-events:none}
+.rwrap input:focus+.caret,.rwrap input:not(:placeholder-shown)+.caret{display:none}
+@keyframes blink{50%{opacity:0}}
+.reasons li.empty{padding-bottom:0}
+.card.soon summary{cursor:default}.card.soon summary b{opacity:.45}.card.soon summary::after{content:none}
+.card.soon .dev{color:#ffb39a;font-size:12px;letter-spacing:.08em;border:1px solid rgba(255,143,176,.45);border-radius:99px;padding:4px 10px 4px 24px;position:relative;align-self:center;box-shadow:0 0 14px -4px rgba(255,143,176,.6)}
+.card.soon .dev::before{content:'';position:absolute;left:9px;top:50%;width:10px;height:10px;margin-top:-5px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 0Q5 5 10 5Q5 5 5 10Q5 5 0 5Q5 5 5 0Z' fill='%23ffc9b4'/></svg>") no-repeat center/contain}
+@media(prefers-reduced-motion:no-preference){.card.soon .dev::before{animation:twinkle 2.6s ease-in-out infinite}}
+.facelink[hidden]{display:none}
+#jEmo[hidden],#jTimer[hidden],#jTimerBtn[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="view" id="v-home">
+<header>
+ <div class="wrap hero">
+  <div class="first">
+  <div class="brand">Свет внутри</div>
+  <div class="sub">помощь себе в трудную минуту</div>
+  <div id="stage"></div>
+  <div class="meta"><b id="sparks">0</b> <span id="sparksWord">искорок</span> света</div>
+  <p class="back" id="backMsg" hidden>С возвращением. Звёздочка за то, что вернулась.</p>
+  <svg id="plant" viewBox="0 0 240 420" aria-label="Фигура светится всё ярче с каждым днём"></svg>
+  <button class="bigbtn" id="sos" style="margin:0 auto">первая помощь себе</button>
+  <span class="more" aria-hidden="true"></span>
+  </div>
+  <div class="care">
+   <p class="carehead">Сегодня я для себя</p>
+   <div id="careBtns"></div>
+   <p class="swipe">листай вбок, там ещё ›</p>
+   <form id="careForm" hidden><input id="careIn" maxlength="40" placeholder="что ты сделала для себя" autocomplete="off"><button type="submit">добавить</button></form>
+   <p class="muted carenote">Свет не гаснет, даже если день был тяжёлым.</p>
+  </div>
+  <a class="daily" id="daily" href="#help"></a>
+ </div>
+</header>
+
+<main class="wrap">
+ <section>
+  <h2>Путь</h2>
+  <p class="muted">Фигура раскрывается от искорок света. Тот этап, где ты сейчас, подсвечен.</p>
+  <div class="path" id="path"></div>
+ </section>
+
+ <section class="nc">
+  <h2>Без контакта</h2>
+  <p class="muted">Если ты закрыла дверь перед человеком, который делает больно, здесь видно, сколько ты уже держишься.</p>
+  <div class="nchero">
+   <div class="big" id="count">0</div>
+   <div class="meta"><span id="countWord">дней</span> подряд · <span id="since"></span></div>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="sBest">0</b><span>лучшая серия</span></div>
+   <div class="stat"><b id="sTotal">0</b><span>всего дней с начала</span></div>
+   <div class="stat"><b id="sHard">0</b><span>трудных дней выдержала</span></div>
+   <div class="stat"><b id="sStreak">0</b><span>дней подряд сейчас</span></div>
+  </div>
+  <div class="steps" id="steps"></div>
+  <p class="muted" style="text-align:center;margin:10px 0 22px">вехи в днях</p>
+  <p class="carehead">Как прошёл сегодня</p>
+  <div class="today" id="todayBtns">
+   <button class="b-ok" data-s="ok">Держусь</button>
+   <button class="b-hard" data-s="hard">Тяжело, но держусь</button>
+   <button class="b-slip" data-s="slip">Был контакт</button>
+  </div>
+  <div id="saved" style="text-align:center"></div>
+ </section>
+
+ <section>
+  <div class="calhead">
+   <button id="prev" aria-label="Предыдущий месяц">‹</button>
+   <h2 id="monthName" style="margin:0"></h2>
+   <button id="next" aria-label="Следующий месяц">›</button>
+  </div>
+  <div class="grid" id="cal"></div>
+  <div class="key"><span><i style="background:transparent;box-shadow:inset 0 0 0 1px var(--leaf)"></i>день без контакта</span><span><i style="background:transparent;box-shadow:inset 0 0 0 1px var(--amber)"></i>тяжело, но выдержала</span><span><i style="background:color-mix(in srgb,var(--bg) 45%,#000)"></i>был контакт</span><span>· заметка</span></div>
+  <p class="muted">Каждый прошедший день без контакта обводится сам. Сегодняшний обведётся, когда нажмёшь «Держусь». Нажми на любой день, чтобы изменить отметку или добавить заметку.</p>
+ </section>
+
+ <section>
+  <h2>Почему я это сделала</h2>
+  <p class="muted">Запиши причины, пока голова ясная. В трудный момент приложение покажет их тебе.</p>
+  <ul class="reasons" id="reasons"></ul>
+  <form class="row" id="addReason">
+   <span class="rwrap"><input id="reasonIn" placeholder=" " aria-label="Причина" autocomplete="off"><i class="caret" aria-hidden="true"></i></span>
+   <button type="submit">Добавить</button>
+  </form>
+ </section>
+
+ <section>
+  <h2>Начало</h2>
+  <div class="row">
+   <label for="start" style="flex:none" class="muted">День блокировки</label>
+   <input type="date" id="start" style="flex:0 1 220px">
+  </div>
+  <p class="muted">Серия считается от этого дня или от последнего дня с контактом, если такой был.</p>
+ </section>
+</main>
+<footer class="wrap muted">Всё хранится только на твоём телефоне. Никто, кроме тебя, этого не видит.</footer>
+</div>
+
+<div class="view" id="v-help" hidden>
+<main class="wrap">
+ <div class="pagehead">
+  <h1>Помощь себе</h1>
+  <p>Что делать, когда накрывает, и маленькие шаги, чтобы каждый день поддерживать себя.</p>
+ </div>
+ <p class="motto">Нет правил. Есть только ты и твоё тело. Делай, как чувствуется.</p>
+ <button class="bigbtn" id="sos2">меня накрыло</button>
+
+ <details class="card soon" id="c-breath"><summary aria-disabled="true"><b>Дыхание</b><span class="dev">в разработке</span></summary><div class="body">
+  <p>Длинный выдох включает систему отдыха, поэтому выдох всегда длиннее вдоха. Вдох носом, медленный выдох ртом.</p>
+  <div class="breath" id="helpBreath"><div class="orb"></div><p class="lbl">выдох длиннее вдоха</p><p class="el muted"></p><button>дышать вместе</button></div>
+  <p class="muted">Круг растёт, пока ты вдыхаешь 4 секунды, и медленно сжимается на выдохе 6 секунд.</p>
+ </div></details>
+
+ <details class="card soon" id="c-apathy"><summary aria-disabled="true"><b>Нет сил</b><span class="dev">в разработке</span></summary><div class="body">
+  <p>Никаких «надо». Только самый маленький шаг. Выбери одно, этого достаточно.</p>
+  <ul class="checks">
+   <li><label><input type="checkbox"><span>Выйти из дома на 5 минут</span></label></li>
+   <li><label><input type="checkbox"><span>Лёгкое движение дома</span></label></li>
+   <li><label><input type="checkbox"><span>Помыть одну чашку</span></label></li>
+   <li><label><input type="checkbox"><span>Сложить одну стопку вещей</span></label></li>
+   <li><label><input type="checkbox"><span>Немного убрать вокруг: результат видно сразу, и порядок собирает голову</span></label></li>
+  </ul>
+ </div></details>
+
+ <details class="card soon" id="c-body"><summary aria-disabled="true"><b>Тело</b><span class="dev">в разработке</span></summary><div class="body">
+  <p>Состояние сжимает тело: плечи подняты, всё скукожено. Через тело можно мягко отпустить и голову.</p>
+  <blockquote>Не повторяй за мной точно. Сделай так, как чувствуется тебе.</blockquote>
+  <p>Без техник, только ощущения. Тянись туда, где зажато. Задерживайся, где хочется. Дыши туда, где застряло.</p>
+  <h3>вход в любую практику: живая кошка</h3>
+  <p>30–40 секунд. Встань на четвереньки и тянись во все стороны, покачивайся, уходи в бока. На прогибе вверх подключи лицо: глаза вверх, язык наружу, как в позе льва.</p>
+  <p>Зевота и вздохи во время растяжки нормальны: это нервная система переключается в отдых.</p>
+ </div></details>
+
+ <details class="card soon" id="c-face"><summary aria-disabled="true"><b>Лицо после слёз</b><span class="dev">в разработке</span></summary><div class="body">
+  <p>После слёз вокруг глаз скапливается жидкость, а сосуды расширяются, отсюда отёк и краснота. Логика простая: холод сужает сосуды, а лёгкие движения помогают жидкости уйти вниз, к шее, где она оттекает. На всё хватит 5–7 минут.</p>
+  <h3>1. холод, 1–2 минуты</h3>
+  <p>Умойся прохладной водой. Или приложи к векам две чайные ложки из холодильника, выпуклой стороной. Подойдут и холодный компресс, и охлаждённые пакетики чая: работают в основном за счёт холода.</p>
+  <p class="note">Ложки бери из холодильника, не из морозилки: слишком холодный металл может обжечь нежную кожу.</p>
+  <h3>2. сначала шея</h3>
+  <p>Нанеси немного крема или масла, чтобы пальцы скользили. Ладонями мягко веди от ушей вниз по бокам шеи к ключицам. 5–10 раз. Так ты освобождаешь путь, куда жидкость будет уходить с лица.</p>
+  <h3>3. под глазами</h3>
+  <p>Безымянным пальцем, это самый слабый палец, веди от внутреннего уголка глаза к виску. Касание легче, чем кажется нужным: давить не надо, лимфа идёт прямо под кожей. 5 раз под глазом, 5 раз по верхнему веку под бровью.</p>
+  <h3>4. скулы и лоб</h3>
+  <p>От крыльев носа по скулам к ушам. От центра лба к вискам. По 5 раз.</p>
+  <h3>5. всё вниз</h3>
+  <p>От висков вниз перед ушами, по шее к ключицам. 5 раз. Это завершает круг.</p>
+  <p>Потом выпей стакан воды. Если ложишься спать, подложи подушку повыше: отёк за ночь соберётся меньше.</p>
+  <p class="note">Не три глаза и не растягивай кожу. Если отёк сильный, долго не проходит или болит, это повод показаться врачу.</p>
+ </div></details>
+
+ <details class="card soon" id="c-food"><summary aria-disabled="true"><b>Еда</b><span class="dev">в разработке</span></summary><div class="body">
+  <p>Две крайности: не есть совсем или заедать. Обе про то, что психика пытается справиться. Ругать себя не за что.</p>
+  <ul>
+   <li><b>Заметь</b>, какая крайность у тебя сейчас. Без вины.</li>
+   <li><b>Зачем:</b> телу нужна энергия, чтобы это пережить. Хотя бы не вреди себе.</li>
+   <li><b>Как:</b> понемногу, тёплое и простое. Каша, яичница, омлет.</li>
+   <li><b>Главное:</b> тарелка, которую ты приготовила сама для себя. Пока рядом нет того, кто позаботится, еда становится заботой, которую видно и чувствуешь.</li>
+  </ul>
+  <p class="muted">Например: тёплый хлеб, авокадо, семечки и кофе вместо вафли с сигаретой.</p>
+ </div></details>
+
+ <details class="card soon" id="c-let"><summary aria-disabled="true"><b>Отпустить</b><span class="dev">в разработке</span></summary><div class="body">
+  <p>Ритуал, чтобы отпустить человека, с которым больно.</p>
+  <ol>
+   <li>Выпиши всё про эту связь.</li>
+   <li>Сделай дыхательную практику.</li>
+   <li>Представь нить от сердца и отпусти её.</li>
+  </ol>
+  <p class="muted">Честно: научно это не доказано. Но как ритуал работает, потому что даёт психике точку «я закончила».</p>
+  <button id="letStart">начать: выписать всё в блокнот</button>
+ </div></details>
+</main>
+</div>
+
+<div class="view" id="v-journal" hidden>
+<main class="wrap">
+ <div class="pagehead">
+  <h1>Блокнот</h1>
+  <p>Выписывай всё подряд: боль, задачи, что угодно. Без правил и красоты. Когда пишешь о тяжёлом, эмоция теряет часть силы.</p>
+ </div>
+ <p class="motto">Не «почему это случилось», а «что я чувствую» и «что мне сейчас нужно».</p>
+ <div class="chips" id="jChips"></div>
+ <p class="prompt" id="jPrompt"></p>
+ <div class="chips" id="jEmo" hidden></div>
+ <p class="timer" id="jTimer" hidden>10:00</p>
+ <textarea id="jText" aria-label="Запись в блокнот"></textarea>
+ <div class="today" style="justify-content:flex-start;margin-top:10px"><button id="jTimerBtn" hidden>запустить 10 минут</button><button id="jSave" style="border-color:var(--ink)">сохранить</button></div>
+ <p class="muted" id="jMsg" aria-live="polite"></p>
+ <section>
+  <h2>Записи</h2>
+  <p class="muted">Записи из блокнота и заметки дней. Видишь их только ты.</p>
+  <ul class="entries" id="jList"></ul>
+ </section>
+</main>
+</div>
+
+<div class="view" id="v-spring" hidden style="display:none">
+<main class="wrap">
+ <div class="pagehead">
+  <h1>81 день до весны</h1>
+  <p>Каждый день раскрашивай один лепесток, от самого тёмного дня года, 21 декабря, до весны. Девять цветков по девять лепестков. Маленький шаг, который видно, и уверенность, что весна точно придёт.</p>
+ </div>
+ <p class="spring-status" id="springStatus"></p>
+ <svg id="springSvg" viewBox="0 0 360 270" aria-label="Ветка с 81 лепестком"></svg>
+ <div class="today"><button class="bigbtn" id="petalBtn" style="margin-top:6px">раскрасить лепесток</button></div>
+ <p class="muted" id="springMsg" style="text-align:center" aria-live="polite"></p>
+</main>
+</div>
+
+<nav class="tabs" aria-label="Разделы">
+ <a href="#home">путь</a><a href="#help">помощь</a><a href="#journal">блокнот</a>
+</nav>
+
+
+<dialog id="sparkDlg" class="sheet">
+ <div class="sparkic" aria-hidden="true"></div>
+ <h2 tabindex="-1" autofocus>Это твой свет</h2>
+ <p>Каждый раз, когда ты делаешь что-то для себя, зажигается искорка. Попила тёплого, подышала, вышла на улицу, записала, что чувствуешь.</p>
+ <p>Искорки копятся вокруг тебя и не гаснут, даже если день был тяжёлым. Чем их больше, тем сильнее фигура раскрывается и светится.</p>
+ <div class="today"><button id="sparkGo" class="b-done">зажечь искорку</button><button id="sparkClose">понятно</button></div>
+</dialog>
+
+<dialog id="dayDlg">
+ <h2 id="dlgTitle"></h2>
+ <div class="today" id="dlgBtns">
+  <button data-s="ok" style="--c:var(--leaf)">Держалась</button>
+  <button data-s="hard" style="--c:var(--amber)">Тяжело</button>
+  <button data-s="slip" style="--c:var(--pink)">Был контакт</button>
+  <button data-s="">Без отметки</button>
+ </div>
+ <p><label for="note" class="muted">Заметка: что чувствовала, что помогло</label></p>
+ <textarea id="note"></textarea>
+ <div class="today"><button id="dlgSave" style="border-color:var(--ink)">Сохранить</button><button id="dlgClose">Закрыть</button></div>
+</dialog>
+
+<dialog id="sosDlg">
+ <button class="backbtn" id="sosBack" type="button" aria-label="Назад"></button>
+ <svg id="sosSparks" aria-hidden="true"></svg>
+ <div class="sostop" aria-hidden="true"><div id="sosFig" class="sosfig"></div></div>
+ <h2 tabindex="-1" autofocus>Подожди. Это волна</h2>
+ <p class="lead">Это пик, и он временный. Плакать можно, это не слабость. Побудь здесь 10 минут.</p>
+ <div class="breath" id="sosBreath"><div class="orb"></div><p class="lbl">выдох длиннее вдоха</p><p class="el muted"></p><button>дышать вместе</button></div>
+ <p class="muted why1">Длинный выдох замедляет сердце и переключает тело из тревоги в покой. Обычно хватает нескольких минут.</p>
+ <p class="donow">сделай сейчас</p>
+ <ul class="checks" id="sosChecks">
+  <li><label><input type="checkbox"><span><span class="ct">Налей тёплой воды и пей по глоточку</span><small class="why">Медленные глотки сами замедляют дыхание, а тепло внутри тело воспринимает как знак, что опасность прошла.</small></span></label></li>
+  <li><label><input type="checkbox"><span><span class="ct">Обними себя, ладонь на сердце</span><small class="why">Тёплое прикосновение успокаивает тело почти как объятие близкого человека. Работает, даже когда обнимаешь себя сама.</small></span></label></li>
+  <li><label><input type="checkbox"><span><span class="ct">Погладь себя</span><small class="why">Медленно гладь себя по рукам, волосам, шее, лицу. Кожа считывает это как заботу, и тело успокаивается.</small></span></label></li>
+  <li><label><input type="checkbox"><span><span class="ct">Кокон: одеяло, подушка за спиной, подушка в руках</span><small class="why">Мягкое давление со всех сторон и опора за спиной дают телу ощущение защиты. Из этого состояния легче отпустить напряжение.</small></span></label></li>
+ </ul>
+ <div id="sosReasons"></div>
+ <label for="vent" class="muted">Выговорись. Скажи вслух всё, что накопилось. Никто это не получит.</label>
+ <div class="ventrow">
+  <div class="mic"><button type="button" id="micBtn" aria-label="Наговорить"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><p class="muted" id="micState" aria-live="polite"></p></div>
+  <textarea id="vent" placeholder="Говори или пиши всё, что хочется сказать…"></textarea>
+ </div>
+  <div class="howmic" id="howMic" hidden>
+   <b>Как наговорить с телефона</b>
+   <ol><li>Клавиатура уже открылась.</li><li>Найди на ней значок микрофона <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>. На iPhone он внизу справа, на Android обычно вверху клавиатуры или рядом с пробелом.</li><li>Нажми на него и говори. Текст появится сам.</li></ol>
+   <small>Если значка нет, на iPhone включи: Настройки › Основные › Клавиатура › Включить диктовку.</small>
+  </div>
+ <p class="muted ventmsg" id="ventMsg" aria-live="polite"></p>
+ <div class="endfig" id="endFig" hidden><svg id="endSky" aria-hidden="true"></svg><div id="sosFig2" class="sosfig"></div><p>Ты подняла голову. Волна проходит.</p></div>
+ <p class="facelink" hidden><a href="#help" id="sosFace">лицо после слёз: снять отёк за 5 минут ›</a></p>
+ <div class="today"><button id="sosClose" class="b-done">Я справилась</button></div>
+</dialog>
+
+<script>
+{
+const KEY='svet-v1';
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>iso(new Date());
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const word=n=>{const a=n%10,b=n%100;return b>10&&b<20?'дней':a===1?'день':a>1&&a<5?'дня':'дней'};
+const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const MS=[7,14,30,60,90,180,365];
+const CARE=['попила тёплое','подышала','поела','вышла на улицу','подвигалась','приняла душ','поплакала','легла вовремя','поговорила с близким','обняла себя','послушала музыку','побыла на солнце','отдохнула без телефона','потанцевала','почитала','поспала днём','сказала себе доброе слово','сделала что-то приятное'];
+const sparkWord=n=>{const a=n%10,b=n%100;return b>10&&b<20?'искорок':a===1?'искорка':a>1&&a<5?'искорки':'искорок'};
+// свет: каждая забота о себе за день = искорка. Записи в блокноте и лепестки тоже считаются. Никогда не уменьшается из-за срыва.
+function sparks(){const set=new Set();
+ for(const k in (S.care||{}))(S.care[k]||[]).forEach(c=>set.add(k+'|'+c));
+ for(const k in S.days)if(S.days[k].n)set.add(k+'|note');
+ for(const k in (S.spring||{}))set.add(k+'|petal');
+ return set.size}
+// возвращение после паузы: 2+ дня не заходила → звёздочка и искорка
+function checkReturn(){const t=today();
+ if(S.seen&&S.seen<t&&diff(S.seen,t)>=2&&S.returned!==t){S.returned=t;S.seen=t;addCare('вернулась');return}
+ if(S.seen!==t){S.seen=t;save()}}
+function addCare(c){const k=today();S.care=Object.assign({},S.care||{});const a=[...(S.care[k]||[])];if(!a.includes(c)){a.push(c);S.care[k]=a;save()}}
+function toggleCare(c){const k=today();S.care=Object.assign({},S.care||{});let a=[...(S.care[k]||[])];a=a.includes(c)?a.filter(x=>x!==c):a.concat(c);if(a.length)S.care[k]=a;else delete S.care[k];save()}
+
+let S={start:today(),reasons:[],days:{},spring:{},care:{}};
+let fresh='';
+let db=null,uid=null,ready=false;
+try{const l=JSON.parse(localStorage.getItem(KEY));if(l)S=Object.assign(S,l)}catch(e){}
+let view=new Date();view.setDate(1);
+const $=i=>document.getElementById(i);
+
+function stats(){
+ const t=today();let s=S.start>t?t:S.start;
+ const slips=Object.keys(S.days).filter(k=>S.days[k].s==='slip'&&k>=s&&k<=t).sort();
+ const total=Math.max(0,diff(s,t));
+ const from=slips.length?slips[slips.length-1]:s;
+ const streak=Math.max(0,diff(from,t));
+ let best=0,prev=s;for(const k of slips){best=Math.max(best,diff(prev,k));prev=k}
+ best=Math.max(best,streak);
+ const hard=Object.keys(S.days).filter(k=>S.days[k].s==='hard').length;
+ return{streak,best,total,hard,from};
+}
+
+// позы одной линией, viewBox 240x420
+const OLD=[
+// 0 свернулась: сидит боком, лицо в коленях, руки обнимают ноги
+[
+'M60 401 C 110 398, 170 404, 212 399',
+'M104 262 C 84 282, 74 326, 80 362 C 84 388, 100 398, 124 397',
+'M124 397 C 136 366, 150 334, 162 306 C 166 290, 178 284, 182 298 C 186 324, 186 362, 184 392 C 190 398, 200 399, 206 396',
+'M140 276 C 138 258, 160 252, 172 264 C 178 274, 174 286, 160 290',
+'M144 262 C 120 254, 100 268, 96 294 C 94 314, 100 330, 94 352',
+'M154 256 C 132 242, 108 250, 98 274',
+'M112 274 C 128 300, 150 316, 182 320 C 190 322, 190 332, 180 334 C 160 334, 140 326, 126 314'
+],
+// 1 подняла голову: сидит, колени у груди, подбородок на руке
+[
+'M60 401 C 110 398, 170 404, 212 399',
+'M104 238 C 86 262, 76 312, 80 356 C 84 386, 100 398, 124 397',
+'M124 397 C 136 360, 150 320, 160 292 C 166 278, 178 276, 182 290 C 186 320, 186 362, 184 392 C 190 398, 200 399, 206 396',
+'M112 200 C 112 180, 136 174, 142 194 C 146 210, 136 226, 122 226',
+'M118 186 C 100 180, 90 200, 92 226 C 94 250, 88 270, 92 296',
+'M126 182 C 108 170, 88 184, 86 210',
+'M106 246 C 128 270, 150 284, 170 290 C 160 270, 146 246, 132 230 C 128 226, 124 226, 122 230'
+],
+// 2 встаёт: стоит, обнимая себя за плечи
+[
+'M112 70 C 110 50, 134 46, 138 66 C 140 82, 128 92, 118 90',
+'M122 50 C 116 36, 134 30, 136 44 C 137 52, 130 54, 127 50',
+'M110 92 C 104 98, 92 100, 88 112 C 84 140, 92 160, 104 172 C 98 200, 96 240, 106 270 C 114 312, 112 360, 112 402',
+'M130 92 C 138 98, 150 102, 154 116 C 156 150, 148 170, 140 180 C 150 210, 152 244, 138 276 C 130 316, 126 360, 128 402',
+'M90 118 C 110 140, 132 132, 146 104 C 148 98, 144 94, 140 98',
+'M152 124 C 132 148, 110 140, 96 110 C 94 104, 98 100, 102 104',
+'M120 276 C 118 300, 120 330, 120 360'
+],
+// 3 стоит: спокойно, руки вдоль тела
+[
+'M110 66 C 108 46, 132 42, 136 62 C 138 78, 126 88, 116 86',
+'M120 46 C 114 32, 132 26, 134 40 C 135 48, 128 50, 125 46',
+'M112 88 C 108 96, 94 98, 90 108 C 84 140, 84 180, 88 210 C 90 216, 94 214, 94 208',
+'M128 88 C 132 96, 146 98, 150 108 C 156 140, 156 180, 152 210 C 150 216, 146 214, 146 208',
+'M100 112 C 98 140, 104 160, 102 180 C 94 210, 96 244, 106 274 C 114 316, 112 360, 112 402',
+'M140 112 C 142 140, 136 160, 138 180 C 148 210, 146 244, 136 276 C 128 316, 128 360, 128 402',
+'M120 278 C 119 300, 120 330, 120 360'
+],
+// 4 раскрылась: руки вверх
+[
+'M110 70 C 108 50, 132 46, 136 66 C 138 82, 126 92, 116 90',
+'M120 50 C 114 36, 132 30, 134 44 C 135 52, 128 54, 125 50',
+'M70 10 C 76 40, 92 70, 102 96 C 98 130, 104 160, 102 182 C 94 212, 96 246, 106 276 C 114 318, 112 360, 112 402',
+'M170 10 C 164 40, 148 70, 138 96 C 142 130, 136 160, 138 182 C 148 212, 146 246, 136 278 C 128 318, 128 360, 128 402',
+'M84 14 C 92 44, 106 68, 112 92',
+'M156 14 C 148 44, 134 68, 128 92',
+'M120 280 C 119 302, 120 330, 120 360'
+]];
+const STAND_BODY=[
+'M104 104 C 106 130, 110 150, 111 170 C 106 190, 101 206, 102 226 C 105 260, 110 292, 112 322 C 114 350, 115 376, 116 398 C 112 401, 108 402, 105 401',
+'M136 104 C 134 130, 130 150, 129 170 C 137 190, 142 208, 139 230 C 134 262, 128 294, 126 324 C 125 352, 125 378, 124 398 C 128 401, 133 402, 136 400',
+'M121 236 C 121 274, 121 320, 120 362'];
+const LEGS=[
+'M40 401 C 96 398, 160 403, 224 399',
+// бедро снизу и просвет до икры
+'M92 399 C 110 386, 130 372, 150 362 C 158 370, 162 384, 160 394',
+// колено, голень, стопа
+'M164 282 C 174 286, 177 300, 174 314 C 172 340, 170 366, 172 390 C 180 397, 194 398, 203 395 C 199 389, 187 388, 179 387'
+];
+const SIT0=LEGS.concat([
+// сгорбленная спина
+'M92 399 C 72 392, 64 360, 68 330 C 72 302, 88 280, 110 268 C 120 262, 130 258, 138 256',
+// голова опущена на колени
+'M138 262 C 134 244, 152 236, 166 244 C 177 252, 178 270, 170 282 C 162 288, 150 286, 142 278',
+// волосы по спине
+'M148 243 C 124 242, 104 258, 96 280 C 90 302, 94 324, 86 348',
+'M156 244 C 140 246, 130 254, 127 266',
+// рука обнимает колени
+'M114 284 C 110 308, 114 328, 128 337 C 144 345, 162 343, 176 335 C 181 331, 178 325, 172 327'
+]);
+const SIT1=LEGS.concat([
+// спина ровнее
+'M92 399 C 74 392, 70 362, 74 334 C 78 306, 90 284, 108 270 C 116 264, 124 260, 130 256',
+// голова поднята, взгляд вперёд, подбородок над коленями
+'M136 230 C 132 212, 146 200, 160 204 C 168 207, 170 214, 169 220 C 172 224, 174 227, 170 229 C 170 232, 169 234, 167 236 C 168 240, 164 244, 158 245 C 152 246, 146 246, 142 242',
+// шея
+'M138 240 C 136 248, 134 254, 130 258',
+// волосы
+'M150 204 C 128 202, 115 218, 113 242 C 111 266, 116 290, 108 314',
+'M158 206 C 144 208, 136 218, 136 232',
+// руки сложены на коленях
+'M116 276 C 113 300, 119 320, 134 328 C 150 334, 166 330, 176 320 C 180 314, 176 308, 170 312'
+]);
+const LINES=[
+SIT0,SIT1,OLD[2],
+// 3 стоит спокойно
+['M120 40 C 112 40, 110 50, 112 58 C 114 66, 126 66, 128 56 C 130 46, 126 40, 120 40',
+ 'M121 40 C 117 30, 129 26, 130 34 C 131 40, 125 42, 123 39',
+ 'M116 64 C 116 72, 115 78, 110 82 C 103 84, 99 88, 98 98 C 95 130, 94 166, 97 206 C 98 212, 101 212, 101 206',
+ 'M124 64 C 124 72, 125 78, 130 82 C 137 84, 141 88, 142 98 C 145 130, 146 166, 143 206 C 142 212, 139 212, 139 206'].concat(STAND_BODY),
+// 4 раскрылась: руки отведены назад и вниз, грудь открыта, подбородок чуть вверх
+['M121 38 C 113 37, 110 46, 111 54 C 112 63, 124 65, 127 56 C 130 46, 127 39, 121 38',
+ 'M122 38 C 119 28, 131 25, 131 33 C 131 39, 126 41, 124 38',
+ 'M116 62 C 116 71, 115 77, 109 81 C 102 84, 97 88, 95 96 C 88 128, 78 162, 68 196 C 65 203, 69 207, 74 201',
+ 'M124 62 C 124 71, 125 77, 131 81 C 138 84, 143 88, 145 96 C 152 128, 162 162, 172 196 C 175 203, 171 207, 166 201',
+ 'M102 108 C 96 138, 87 168, 77 198','M138 108 C 144 138, 153 168, 163 198'].concat(STAND_BODY)
+];
+
+const TR=['','','translate(120 0) scale(.74 1) translate(-120 0)','',''];
+const STAGES=[{at:0,name:'Сжалась в комок',c:[120,318]},{at:5,name:'Подняла голову',c:[124,298]},{at:15,name:'Поднимается',c:[120,140]},{at:35,name:'Стоит на ногах',c:[120,140]},{at:80,name:'Раскрылась',c:[120,140]}];
+let lastStage=-1;
+
+// приложение светлеет вместе с ней: ночь -> сумерки -> рассвет на последнем этапе
+const hx=c=>c.match(/\w\w/g).map(x=>parseInt(x,16)),mix=(a,b,t)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+function theme(p,k){const r=document.documentElement.style;let v;
+ if(k<4){const t=Math.min(1,p/.92),bg=mix('#0e0b10','#45293b',t);
+  v={bg,card:mix(bg,'#ffffff',.06),line:mix(bg,'#ffffff',.13),ink:'#f3ecef',mute:mix('#9d8f98','#e2cbd5',t),deepink:'#f3ecef',pink:'#ff8fb0',glow:mix('#2c1a28','#a05a7c',t)};r.colorScheme='dark'}
+ else{const t=Math.min(1,(p-.9)/.1);const bg=mix('#e8c4c4','#efd3cc',t);
+  v={bg,card:mix(bg,'#fff4ec',.45),line:mix(bg,'#a8707a',.25),ink:'#2b1822',mute:'#6e4f58',deepink:'#2b1822',pink:'#b8386a',glow:'#ffe3a8'};r.colorScheme='light'}
+ for(const n in v)r.setProperty('--'+n,v[n]);
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',v.bg);
+}
+function miniFig(k){const paths=LINES[k].map(d=>`<path d="${d}" pathLength="1" vector-effect="non-scaling-stroke"/>`).join('');
+ const g=(w,da,off)=>`<g class="ln" transform="${TR[k]}" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-width="${w}"${da?` stroke-dasharray="${da}" stroke-dashoffset="${off}"`:''}>${paths}</g>`;
+ // свет в груди разгорается от этапа к этапу
+ const c=STAGES[k].c,a=[.45,.6,.75,.9,1][k],r=[26,40,70,110,160][k];
+ const lt=`<defs><radialGradient id="mg${k}" gradientUnits="userSpaceOnUse" cx="${c[0]}" cy="${c[1]}" r="${r}"><stop offset="0" stop-color="#fffaf3"/><stop offset=".4" stop-color="#ffc9d8"/><stop offset="1" stop-color="#ff8fb0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="mh${k}"><stop offset="0" stop-color="#ffc9d8" stop-opacity=".45"/><stop offset="1" stop-color="#ff8fb0" stop-opacity="0"/></radialGradient>
+ <mask id="mm${k}" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="420"><g transform="${TR[k]}" fill="#fff">${bodyShapes(k)}</g></mask></defs>
+ <circle cx="${c[0]}" cy="${c[1]}" r="${Math.min(r*.9,85)}" fill="url(#mh${k})" opacity="${a}"/>
+ <rect width="240" height="420" fill="url(#mg${k})" mask="url(#mm${k})" opacity="${a}"/>`;
+ return `<svg viewBox="20 0 200 420" aria-hidden="true">${lt}${g(.6)}${g(.95,'.8 1','-.1')}${g(1.3,'.5 1','-.25')}</svg>`}
+// замкнутые формы тела для света внутри (те же позы)
+const TORSO='M104 104 C 106 130, 110 150, 111 170 C 106 190, 101 206, 102 226 C 105 260, 110 292, 112 322 C 114 350, 115 376, 116 398 L 124 398 C 125 378, 125 352, 126 324 C 128 294, 134 262, 139 230 C 142 208, 137 190, 129 170 C 130 150, 134 130, 136 104 C 140 92, 132 82, 124 76 L 116 76 C 108 82, 100 92, 104 104 Z';
+const BODY=[
+ ['M92 399 C 72 392, 64 360, 68 330 C 72 302, 88 280, 110 268 C 124 258, 134 252, 140 248 C 150 240, 170 244, 172 262 C 176 276, 176 300, 174 314 C 172 340, 170 366, 172 390 L 160 394 C 162 384, 158 370, 150 362 C 130 372, 110 386, 92 399 Z'],
+ ['M92 399 C 74 392, 70 362, 74 334 C 78 306, 90 284, 108 270 C 118 262, 128 256, 134 246 C 130 214, 146 202, 160 206 C 172 212, 172 230, 166 242 C 160 252, 164 272, 172 290 C 176 300, 176 310, 174 314 C 172 340, 170 366, 172 390 L 160 394 C 162 384, 158 370, 150 362 C 130 372, 110 386, 92 399 Z'],
+ [TORSO,'<ellipse cx="120" cy="56" rx="11" ry="15"/>','M90 110 C 86 140, 100 160, 120 150 C 140 160, 154 140, 150 110 Z'],
+ [TORSO,'<ellipse cx="120" cy="53" rx="9" ry="13"/>','M98 98 C 95 130, 94 166, 97 206 L 101 206 C 101 170, 102 130, 104 104 Z','M142 98 C 145 130, 146 166, 143 206 L 139 206 C 139 170, 138 130, 136 104 Z'],
+ [TORSO,'<ellipse cx="119" cy="51" rx="9" ry="13"/>','M95 96 C 88 128, 78 162, 68 196 L 76 199 C 86 168, 96 138, 102 108 Z','M145 96 C 152 128, 162 162, 172 196 L 164 199 C 154 168, 144 138, 138 108 Z']];
+const bodyShapes=k=>BODY[k].map(x=>x[0]==='<'?x:`<path d="${x}"/>`).join('');
+const DAYS=['начало','5 искорок','15 искорок','35 искорок','80 искорок'];
+function plant(score){
+ // свет и поза растут от искорок заботы о себе и не гаснут
+ const p=1-Math.exp(-score/32);
+ let k=0;STAGES.forEach((x,i)=>{if(score>=x.at)k=i});
+ const st=STAGES[k];$('stage').textContent=st.name;theme(p,k);renderDaily(k);const light=k===4;
+ $('path').innerHTML=STAGES.map((x,i)=>`<div class="pf ${i===k?'cur':i<k?'done':''}">${miniFig(i)}<b>${x.name}</b><span>${DAYS[i]}</span></div>`).join('');
+ const col=k===4?'#8e3f57':p<.15?'#b98a9b':'#fbe6ec';
+ const paths=LINES[k].map(d=>`<path d="${d}" pathLength="1" vector-effect="non-scaling-stroke"/>`).join('');
+ // тонкая линия, к концам сходит на нет: три слоя разной толщины по середине линии
+ const layer=(w,cls,da,off)=>`<g class="${cls}" transform="${TR[k]}" fill="none" stroke="${col}" stroke-linecap="round" stroke-width="${w}"${da?` stroke-dasharray="${da}" stroke-dashoffset="${off}"`:''}>${paths}</g>`;
+ // свет внутри: загорается в груди и с каждым днём заполняет фигуру
+ const cx=st.c[0],cy=st.c[1],R=30+p*340;
+ let o=`<defs><radialGradient id="in" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${R}"><stop offset="0" stop-color="#fffaf3"/><stop offset=".35" stop-color="${light?'#ffe2a6':'#ffd3df'}"/><stop offset=".75" stop-color="#ff8fb0" stop-opacity=".55"/><stop offset="1" stop-color="#ff8fb0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="halo"><stop offset="0" stop-color="${light?'#ffd27a':'#ffc9d8'}" stop-opacity="${light?.9:.5}"/><stop offset="1" stop-color="#ff8fb0" stop-opacity="0"/></radialGradient>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${2+p*4}"/></filter>
+ <mask id="bm" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="420"><g transform="${TR[k]}" fill="#fff" filter="url(#soft)">${bodyShapes(k)}</g></mask></defs>`;
+ o+=`<circle cx="${cx}" cy="${cy}" r="${20+p*110}" fill="url(#halo)" opacity="${p*p}"/>`;
+ if(k<2){
+  // сидячие позы: чистая линия, свет только в груди
+  o+=`<defs><radialGradient id="chest"><stop offset="0" stop-color="#fffaf3"/><stop offset=".3" stop-color="#ffd3df" stop-opacity=".9"/><stop offset="1" stop-color="#ff8fb0" stop-opacity="0"/></radialGradient></defs>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="${22+p*70}" fill="url(#chest)" opacity="${Math.min(1,.35+p*1.4)}"/>`;
+ }else{
+ o+=`<g transform="${TR[k]}" fill="${light?'#ffeccc':'#000'}" opacity="${light?1:.4}">${bodyShapes(k)}</g>`;
+ o+=`<rect width="240" height="420" fill="url(#in)" mask="url(#bm)" opacity="${Math.min(1,.15+p*1.1)}"/>`;
+ }
+ o+=`<g opacity="${p*.5}" filter="url(#glow)">${layer(1.4+p,'')}</g>`;
+ o+=`<g opacity="${.6+p*.4}">${layer(.6,'b')}${layer(.95,'t','.8 1','-.1')}${layer(1.3,'t','.5 1','-.25')}</g>`;
+ // искорки: каждая забота о себе видна как маленькая звёздочка вокруг фигуры
+ const dots=Math.min(score,120),[ox,oy,rx,ry]=k<2?[124,300,100,104]:[120,214,104,196],fresh=((S.care||{})[today()]||[]).length>0;
+ const star=(x,y,r)=>`M${x} ${y-r} Q ${x} ${y}, ${x+r} ${y} Q ${x} ${y}, ${x} ${y+r} Q ${x} ${y}, ${x-r} ${y} Q ${x} ${y}, ${x} ${y-r} Z`;
+ for(let i=0;i<dots;i++){const a=i*2.39996,f=.55+.45*Math.sqrt(((i*53)%97)/97),x=ox+Math.cos(a)*rx*f,y=oy+Math.sin(a)*ry*f,r=2.2+(i%3)*.9;
+  o+=`<path class="spk${fresh&&i===dots-1?' new':''}" style="animation-delay:${((i*0.37)%3).toFixed(2)}s" d="${star(+x.toFixed(1),+y.toFixed(1),r)}" fill="${i%3?'#ffd6e2':'#ffe1a6'}" opacity="${.55+(i%4)*.12}"/>`}
+ if(k===4){let r='<defs><radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="120" cy="140" r="200"><stop offset=".1" stop-color="#f2b24a" stop-opacity=".9"/><stop offset="1" stop-color="#f2b24a" stop-opacity="0"/></radialGradient></defs>';
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2+.1,l=110+(i%3)*40;r+=`<path d="M${120+Math.cos(a)*24} ${140+Math.sin(a)*24} L${(120+Math.cos(a)*l).toFixed(1)} ${(140+Math.sin(a)*l).toFixed(1)}" stroke="url(#ray)" stroke-width="${i%2?.6:1}"/>`}
+  o=`<g class="rays" opacity="${p*.7}">${r}</g>`+o}
+ if(S.returned===today()){const [sx,sy,sr]=k<2?[204,214,13]:[170,34,12];
+  o+=`<defs><radialGradient id="sg"><stop offset="0" stop-color="#fff6dc"/><stop offset=".5" stop-color="#f2b24a" stop-opacity=".5"/><stop offset="1" stop-color="#f2b24a" stop-opacity="0"/></radialGradient></defs><g class="star"><circle cx="${sx}" cy="${sy}" r="${sr*1.3}" fill="url(#sg)"/><path d="M${sx} ${sy-sr} C ${sx+1.5} ${sy-2.5}, ${sx+2.5} ${sy-1.5}, ${sx+sr} ${sy} C ${sx+2.5} ${sy+1.5}, ${sx+1.5} ${sy+2.5}, ${sx} ${sy+sr} C ${sx-1.5} ${sy+2.5}, ${sx-2.5} ${sy+1.5}, ${sx-sr} ${sy} C ${sx-2.5} ${sy-1.5}, ${sx-1.5} ${sy-2.5}, ${sx} ${sy-sr} Z" fill="#ffe7a8"/></g>`}
+ $('backMsg').hidden=S.returned!==today();
+ // особая звёздочка: зовёт нажать и объясняет, что такое искорки
+ {const [gx,gy]=k<2?[46,262]:[62,128],gr=6;
+  o+=`<g class="guide" role="button" tabindex="0" aria-label="Что такое искорки света"><circle class="gh" cx="${gx}" cy="${gy}" r="${gr*2.2}" fill="url(#sg2)"/><path d="${star(gx,gy,gr)}" fill="#ffe7a8"/><circle cx="${gx}" cy="${gy}" r="18" fill="transparent"/>${S.guideSeen?'':`<text class="gtxt" x="${gx}" y="${gy+gr+14}" text-anchor="middle">нажми</text>`}</g>`;
+  o+=`<defs><radialGradient id="sg2"><stop offset="0" stop-color="#fff6dc"/><stop offset=".5" stop-color="#f2b24a" stop-opacity=".45"/><stop offset="1" stop-color="#f2b24a" stop-opacity="0"/></radialGradient></defs>`}
+ $('plant').innerHTML=o;
+ $('plant').setAttribute('viewBox',k<2?'14 186 220 226':'0 0 240 420');
+ if(k!==lastStage){lastStage=k;$('plant').classList.remove('draw');void $('plant').offsetWidth;$('plant').classList.add('draw')}
+}
+
+function render(){
+ const st=stats();
+ $('count').textContent=st.streak;$('countWord').textContent=word(st.streak);
+ const d=parse(st.from);
+ $('since').textContent='с '+d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(' г.','');
+ $('sStreak').textContent=st.streak;$('sBest').textContent=st.best;$('sTotal').textContent=st.total;$('sHard').textContent=st.hard;
+ const nx=MS.find(m=>m>st.streak);
+ $('steps').innerHTML=MS.map(m=>`<div class="step ${st.streak>=m?'done':m===nx?'next':''}">${m}</div>`).join('');
+ const td=S.days[today()]?.s||'';
+ document.querySelectorAll('#todayBtns button').forEach(b=>b.classList.toggle('on',b.dataset.s===td));
+ const sp=sparks();$('sparks').textContent=sp;$('sparksWord').textContent=sparkWord(sp);
+ const tc=(S.care||{})[today()]||[];
+ const opts=[...CARE,...(S.myCare||[]).filter(c=>!CARE.includes(c)),...tc.filter(c=>!CARE.includes(c)&&!(S.myCare||[]).includes(c)&&!['подышала','справилась','практика дня','вернулась','обняла себя','кокон'].includes(c))];
+ $('careBtns').innerHTML='<button class="add" data-add="1">+ своё</button>'+opts.map(c=>`<button data-c="${c}" class="${tc.includes(c)?'on':''}" aria-pressed="${tc.includes(c)}">${c}</button>`).join('');
+ plant(sp);
+ // calendar
+ $('monthName').textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();
+ const y=view.getFullYear(),m=view.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),t=today();
+ let h=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="dow">${x}</div>`).join('')+'<div></div>'.repeat(first);
+ for(let i=1;i<=len;i++){const k=y+'-'+pad(m+1)+'-'+pad(i),e=S.days[k]||{};
+  // пройденный день без контакта обводится сам; сегодня — когда отметишь
+  const s=e.s||(k>=S.start&&k<t?'ok':'');const ring=s==='ok'||s==='hard';
+  const rot=(i*47)%360;
+  h+=`<button class="day ${s} ${k===t?'now':''} ${e.n?'note':''} ${k===fresh?'fresh':''}" data-k="${k}" ${k>t?'disabled':''} aria-label="${i} ${s==='ok'?'без контакта':s==='hard'?'тяжело, но без контакта':s==='slip'?'был контакт':''}">${i}${ring?`<svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" transform="rotate(${rot} 20 20)" d="M29 9 C 24 5, 13 5, 8 13 C 3 22, 9 34, 20 35 C 31 36, 37 26, 34 16 C 33 12, 31 10, 27 8"/></svg>`:''}</button>`}
+ fresh='';
+ $('cal').innerHTML=h;
+ $('reasons').innerHTML=S.reasons.length?S.reasons.map((r,i)=>`<li>${esc(r)}<button class="x" data-i="${i}" aria-label="Удалить">убрать</button></li>`).join(''):'<li class="empty"><svg viewBox="0 0 120 54" fill="#ffc9b4" aria-hidden="true"><path class="tw" d="M60 12Q60 26 74 26Q60 26 60 40Q60 26 46 26Q60 26 60 12Z" opacity="1"/><path class="tw" d="M28 9Q28 16 35 16Q28 16 28 23Q28 16 21 16Q28 16 28 9Z" opacity="0.7"/><path class="tw" d="M94 28Q94 36 102 36Q94 36 94 44Q94 36 86 36Q94 36 94 28Z" opacity="0.6"/></svg></li>';
+ $('start').value=S.start;
+ renderJournal();renderSpring();
+}
+
+let saveT;
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ render();
+ if(!db||!uid||!ready)return;
+ clearTimeout(saveT);saveT=setTimeout(async()=>{
+  try{await db.doc('data/users/'+uid+'/state').set(JSON.parse(JSON.stringify(S)));$('saved').textContent='Сохранено'}
+  catch(e){$('saved').textContent='Не удалось сохранить в облако, сохранено на этом устройстве'}
+ },400);
+}
+
+function mark(k,s,note){
+ const e=Object.assign({},S.days[k]||{});
+ if(s!==undefined){if(s)e.s=s;else delete e.s}
+ if(note!==undefined){if(note.trim())e.n=note.trim();else delete e.n}
+ if(e.s||e.n)S.days[k]=e;else delete S.days[k];
+ save();
+}
+
+$('careBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.add){$('careForm').hidden=false;$('careIn').focus();return}
+ toggleCare(b.dataset.c);const c=$('sparks');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')});
+$('todayBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=today(),s=S.days[k]?.s===b.dataset.s?'':b.dataset.s;
+ if(s==='ok'||s==='hard'){fresh=k;const c=$('count');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+ view=new Date();view.setDate(1);mark(k,s)});
+
+let dk=null,ds;
+$('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;dk=b.dataset.k;ds=S.days[dk]?.s||'';
+ $('dlgTitle').textContent=parse(dk).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ $('note').value=S.days[dk]?.n||'';hl();$('dayDlg').showModal()});
+const hl=()=>document.querySelectorAll('#dlgBtns button').forEach(b=>b.classList.toggle('on',b.dataset.s===ds));
+$('dlgBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ds=b.dataset.s;hl()}});
+$('dlgSave').onclick=()=>{mark(dk,ds,$('note').value);$('dayDlg').close()};
+$('dlgClose').onclick=()=>$('dayDlg').close();
+
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);render()};
+$('next').onclick=()=>{view.setMonth(view.getMonth()+1);render()};
+
+$('addReason').addEventListener('submit',e=>{e.preventDefault();const v=$('reasonIn').value.trim();if(!v)return;S.reasons.push(v);$('reasonIn').value='';save()});
+$('reasons').addEventListener('click',e=>{const b=e.target.closest('.x');if(b){S.reasons.splice(+b.dataset.i,1);save()}});
+$('start').addEventListener('change',e=>{if(e.target.value){S.start=e.target.value;save()}});
+
+// дыхательный круг: вдох 4 с, выдох 6 с
+function breath(root,onSec){const lb=root.querySelector('.lbl'),bt=root.querySelector('button'),el=root.querySelector('.el');let t0=0,iv=null;
+ const stop=()=>{clearInterval(iv);iv=null;root.classList.remove('run');bt.textContent='дышать вместе';lb.textContent='выдох длиннее вдоха';el.textContent=''};
+ bt.onclick=()=>{if(iv)return stop();t0=Date.now();addCare('подышала');root.classList.add('run');bt.textContent='остановить';
+  const tick=()=>{const s=(Date.now()-t0)/1000;lb.textContent=s%10<4?'вдох носом':'длинный выдох ртом';el.textContent=Math.floor(s/60)+':'+pad(Math.floor(s%60))+(s<600?' из 10 минут':' · волна прошла');if(onSec)onSec(s)};tick();iv=setInterval(tick,250)};
+ return stop}
+const stopSos=breath($('sosBreath'),sec=>{if(sec>=40)liftHead('breath')}),stopHelp=breath($('helpBreath'));
+function addNote(k,text){const n=S.days[k]?.n,d=new Date();mark(k,undefined,(n?n+'\n\n':'')+pad(d.getHours())+':'+pad(d.getMinutes())+' '+text)}
+let liftBy='';
+function lowerHead(){liftBy='';$('sosFig').classList.remove('up');$('endFig').hidden=true;$('endFig').classList.remove('done')}
+// звёздное небо: ровно, без пустот и без звёзд на фигуре и тексте
+function sky(sv,avoid,seed){const W=sv.clientWidth||390,H=sv.clientHeight||200,sr=sv.getBoundingClientRect();let sd=seed,o='';
+ const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const st=(x,y,r)=>`M${x} ${y-r} Q ${x} ${y}, ${x+r} ${y} Q ${x} ${y}, ${x} ${y+r} Q ${x} ${y}, ${x-r} ${y} Q ${x} ${y}, ${x} ${y-r} Z`;
+ const boxes=avoid.map(e=>{const r=e.getBoundingClientRect();return[r.left-sr.left-8,r.right-sr.left+8,r.top-sr.top-6,r.bottom-sr.top+6]});
+ const cols=9,rows=Math.max(3,Math.round(H/45)),cw=W/cols,ch=H/rows;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=(c+rnd())*cw,y=(r+rnd())*ch,q=rnd();if(boxes.some(b=>x>b[0]&&x<b[1]&&y>b[2]&&y<b[3]))continue;
+  o+=`<path d="${st(+x.toFixed(1),+y.toFixed(1),q<.7?1.2+q*1.4:q<.93?2.6+q:4.2+q*1.2)}" fill="${rnd()<.66?'#ffd6e2':'#ffe1a6'}" opacity="${(.2+rnd()*.35).toFixed(2)}" style="animation-delay:${(rnd()*3.6).toFixed(2)}s"/>`}
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=o}
+function liftHead(by){if(by==='breath')liftBy='breath';else if(!liftBy)liftBy=by;if($('sosFig').classList.contains('up'))return;$('sosFig').classList.add('up');
+ // внизу, где она сейчас, тоже видно, как фигура поднимает голову
+ const f=$('sosFig2');f.classList.remove('up');f.innerHTML=`<div class="p0">${miniFig(0)}</div><div class="p1">${miniFig(1)}</div>`;f.querySelectorAll('svg').forEach(sv=>sv.setAttribute('viewBox','14 186 220 226'));
+ $('endFig').classList.remove('done');$('endFig').hidden=false;requestAnimationFrame(()=>sky($('endSky'),[$('sosFig2'),$('endFig').querySelector('p')],11));setTimeout(()=>f.classList.add('up'),900);setTimeout(()=>$('endFig').classList.add('done'),5600)}
+function openSos(){const sp=sparks();
+ requestAnimationFrame(()=>{const sv=$('sosSparks'),W=sv.clientWidth||390,tp=document.querySelector('.sostop'),H=Math.round(tp.offsetTop+tp.offsetHeight+6),n=Math.max(45,Math.min(sp,80));sv.style.height=H+'px';let o='';
+  const st=(x,y,r)=>`M${x} ${y-r} Q ${x} ${y}, ${x+r} ${y} Q ${x} ${y}, ${x} ${y+r} Q ${x} ${y}, ${x-r} ${y} Q ${x} ${y}, ${x} ${y-r} Z`;
+  let sd=7;const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  // ровное покрытие без пустых углов: сетка с сильным случайным сдвигом, на глаз не видна
+  const cols=9,rows=Math.max(4,Math.round(n/cols)),cw=W/cols,ch=(H-10)/rows,pts=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)pts.push([(c+rnd())*cw,6+(r+rnd())*ch]);
+  const fr=$('sosFig').getBoundingClientRect(),sr=sv.getBoundingClientRect(),fx0=fr.left-sr.left-8,fx1=fr.right-sr.left+8,fy0=fr.top-sr.top-8,fy1=fr.bottom-sr.top+6;
+  for(let i=0;i<pts.length;i++){const [x,y]=pts[i],q=rnd();if(x<46&&y<46)continue;if(x>fx0&&x<fx1&&y>fy0&&y<fy1)continue;
+   o+=`<path d="${st(+x.toFixed(1),+y.toFixed(1),q<.7?1.2+q*1.4:q<.93?2.6+q:4.2+q*1.2)}" fill="${i%3?'#ffd6e2':'#ffe1a6'}" opacity="${(.2+rnd()*.35).toFixed(2)}" style="animation-delay:${(rnd()*3.6).toFixed(2)}s"/>`}
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=o});
+ // в начале голова опущена: фигура отражает её состояние. Через несколько вдохов медленно поднимает голову
+ lowerHead();$('sosFig').innerHTML=`<div class="p0">${miniFig(0)}</div><div class="p1">${miniFig(1)}</div>`;
+ $('sosFig').querySelectorAll('svg').forEach(sv=>sv.setAttribute('viewBox','14 186 220 226'));
+ document.querySelectorAll('#sosChecks input').forEach(c=>c.checked=false);
+ $('sosReasons').innerHTML=S.reasons.length?'<p class="muted" style="margin:0">Ты сама написала:</p><ul class="reasons">'+S.reasons.map(r=>`<li>${esc(r)}</li>`).join('')+'</ul>':'';
+ $('ventMsg').textContent='';$('vent').value='';vBase=null;$('sosDlg').showModal();history.pushState({sos:1},'');$('sosDlg').scrollTop=0}
+$('sos').onclick=openSos;$('sos2').onclick=openSos;
+// автосохранение: всё сказанное за этот раз лежит одной записью в заметке дня
+let vBase=null,vTime='',vT=null;
+function ventAuto(){clearTimeout(vT);vT=setTimeout(()=>{const v=$('vent').value.trim(),k=today();
+ if(vBase===null){if(!v)return;vBase=S.days[k]?.n||'';const d=new Date();vTime=pad(d.getHours())+':'+pad(d.getMinutes())}
+ mark(k,undefined,v?(vBase?vBase+'\n\n':'')+vTime+' '+v:vBase);$('ventMsg').textContent=v?'сохранено · видишь только ты':''},900)}
+$('vent').addEventListener('input',ventAuto);
+$('sosDlg').addEventListener('close',()=>{stopSos();if(history.state&&history.state.sos)history.back()});
+function openSpark(){if(!S.guideSeen){S.guideSeen=1;save()}$('sparkDlg').showModal()}
+$('plant').addEventListener('click',e=>{if(e.target.closest('.guide'))openSpark()});
+$('plant').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.guide')){e.preventDefault();openSpark()}});
+$('sparkClose').onclick=()=>$('sparkDlg').close();
+$('sparkGo').onclick=()=>{$('sparkDlg').close();document.querySelector('.care').scrollIntoView({behavior:'smooth',block:'start'})};
+$('sparkDlg').addEventListener('click',e=>{if(e.target===$('sparkDlg'))$('sparkDlg').close()});
+$('careForm').addEventListener('submit',e=>{e.preventDefault();const v=$('careIn').value.trim().toLowerCase();if(!v)return;
+ S.myCare=[...new Set([...(S.myCare||[]),v])];$('careIn').value='';$('careForm').hidden=true;
+ if(!(((S.care||{})[today()]||[]).includes(v)))toggleCare(v);else save()});
+// наговорить вместо того, чтобы писать
+let dict=null,dBase='',dOn=false;
+const micIdle=()=>{dOn=false;$('micBtn').classList.remove('on');$('micBtn').setAttribute('aria-label','Наговорить');$('micState').textContent='нажми и говори'};
+micIdle();
+(async()=>{try{const c=window.claude;if(!c?.use)return;const d=await c.use('dictation');if(!d)return;dict=d;micIdle();
+ const join=(a,b)=>a&&b?a.replace(/\s+$/,'')+' '+b:a+b;
+ d.onPartial(({text})=>{if(dOn){$('vent').value=join(dBase,text);ventAuto()}});
+ d.onFinal(({text})=>{dBase=join(dBase,text);$('vent').value=dBase;ventAuto()});
+ d.onState(({state})=>{if(state==='listening'){dOn=true;$('micBtn').classList.add('on');$('micBtn').setAttribute('aria-label','Остановить');$('micState').textContent='я слушаю, говори'}else{$('vent').value=dBase||$('vent').value;micIdle()}});
+}catch(e){}})();
+$('micBtn').onclick=()=>{if(!dict){$('howMic').hidden=false;$('vent').focus();$('micState').textContent='';return}
+ if(dOn){dict.stop().catch(()=>{});return}
+ dBase=$('vent').value;
+ dict.start().catch(e=>{micIdle();if(e&&String(e.message||e).includes('not_granted')){dict=null;$('micState').textContent='микрофон не разрешён'}})};
+$('sosDlg').addEventListener('close',()=>{if(dOn&&dict)dict.stop().catch(()=>{})});
+$('sosFace').onclick=e=>{e.preventDefault();$('sosDlg').close();setTimeout(()=>{openCard='c-face';if(location.hash==='#help')route();else location.hash='#help'},150)};
+$('sosBack').onclick=()=>$('sosDlg').close();
+// системная кнопка «назад» на телефоне тоже закрывает окно
+addEventListener('popstate',()=>{if($('sosDlg').open)$('sosDlg').close()});
+const SOSC=['попила тёплое','обняла себя','погладила себя','кокон'];
+$('sosChecks').addEventListener('change',e=>{const all=[...document.querySelectorAll('#sosChecks input')].every(c=>c.checked);if(all)liftHead('checks');else if(liftBy==='checks')lowerHead();const i=[...document.querySelectorAll('#sosChecks input')].indexOf(e.target);if(e.target.checked&&i>=0)addCare(SOSC[i])});
+
+// практика дня по этапу фигуры
+const DAILY=[{t:'Первая помощь',d:'Тёплая вода по глоточку, ладонь на сердце, кокон.',id:'c-first'},
+ {t:'Маленький шаг',d:'Выйди из дома на 5 минут. Этого достаточно.',id:'c-apathy'},
+ {t:'Маленькая радость',d:'Сделай одну вещь только для себя: душ, музыка, прогулка.',id:'c-apathy'},
+ {t:'Тарелка для себя',d:'Приготовь себе что-то тёплое и простое.',id:'c-food'},
+ {t:'Солнце для себя',d:'Побудь на солнце хотя бы 10 минут. Просто побудь.',id:'c-apathy'}];
+function renderDaily(k){const x=DAILY[k];$('daily').innerHTML=`<small>практика дня</small><b>${x.t}</b><span>${x.d}</span>`;$('daily').dataset.open=x.id}
+let openCard='';
+$('daily').addEventListener('click',e=>{const id=$('daily').dataset.open,c=$(id);addCare('практика дня');if(id==='c-first'){e.preventDefault();$('sos').click();return}if(c&&c.classList.contains('soon')){e.preventDefault();const s=$('daily').querySelector('small');if(s)s.textContent='искорка зажглась ✦'}else openCard=$('daily').dataset.open});
+
+// блокнот
+const PROMPTS=[{k:'feel',t:'что я чувствую',q:'Что я чувствую прямо сейчас?'},{k:'need',t:'что мне нужно',q:'Что мне сейчас нужно?'},
+ {k:'friend',t:'как лучшей подруге',q:'Представь, что это случилось с твоей лучшей подругой. Что ты ей скажешь? А теперь напиши это себе.'},
+ {k:'future',t:'письмо из будущего',q:'Напиши себе письмо от лица той, кто уже прошла этот путь.'},{k:'free',t:'свободное письмо',q:'10 минут. Пиши, не останавливаясь, даже «не знаю, что писать».'},
+ {k:'bond',t:'всё про эту связь',q:'Выпиши всё про эту связь. Всё, что болит, злит, держит.'}];
+const EMO=['грусть','обида','злость','страх','стыд','вина','одиночество','тоска','ревность','растерянность','усталость','пустота','облегчение','надежда'];
+const NEED=['тишина','сон','тепло','объятие','поплакать','выговориться','поддержка близкого','побыть одной','свежий воздух','движение','поесть','отдых от телефона','чтобы меня поняли','время'];
+const CHOICES={feel:EMO,need:NEED};
+let jp=PROMPTS[0],jt=null;
+function setPrompt(k){jp=PROMPTS.find(x=>x.k===k)||PROMPTS[0];
+ $('jChips').innerHTML=PROMPTS.map(x=>`<button data-k="${x.k}" class="${x===jp?'on':''}">${x.t}</button>`).join('');
+ $('jPrompt').textContent=jp.q;const ch=CHOICES[jp.k];$('jEmo').hidden=!ch;if(ch)$('jEmo').innerHTML=ch.map(e=>`<button>${e}</button>`).join('');$('jTimer').hidden=$('jTimerBtn').hidden=jp.k!=='free'}
+
+$('jEmo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=$('jText');t.value+=(t.value&&!/\s$/.test(t.value)?' ':'')+b.textContent;t.focus()});
+$('jChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPrompt(b.dataset.k)});
+$('jTimerBtn').onclick=()=>{clearInterval(jt);let l=600;$('jText').focus();jt=setInterval(()=>{l--;$('jTimer').textContent=Math.floor(l/60)+':'+pad(l%60);if(l<=0){clearInterval(jt);$('jTimer').textContent='время вышло, можно дописать'}},1000)};
+$('jSave').onclick=()=>{const v=$('jText').value.trim();if(!v)return;addNote(today(),jp.t+'\n'+v);$('jText').value='';clearInterval(jt);$('jTimer').textContent='10:00';$('jMsg').textContent='Сохранено. Видишь это только ты.'};
+function renderJournal(){const ks=Object.keys(S.days).filter(k=>S.days[k].n).sort().reverse().slice(0,40);
+ $('jList').innerHTML=ks.length?ks.map(k=>`<li><time>${esc(parse(k).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}))}</time><p>${esc(S.days[k].n)}</p></li>`).join(''):'<li class="muted">Пока пусто</li>'}
+$('letStart').onclick=()=>{setPrompt('bond');location.hash='#journal'};
+setPrompt('feel');
+
+// 81 день до весны: 9 цветков по 9 лепестков
+function springStart(){const d=new Date(),y=d.getFullYear(),dec=y+'-12-21',t=today();
+ if(t>=dec)return dec;const prev=(y-1)+'-12-21';return diff(prev,t)<81?prev:dec}
+const BL=[[52,214],[98,194],[140,174],[182,146],[150,104],[222,116],[262,88],[300,62],[330,40]];
+const PET='M0 0 C -6 -5, -6 -15, 0 -19 C 6 -15, 6 -5, 0 0 Z';
+function renderSpring(){const st=springStart(),t=today(),dn=diff(st,t)+1,col=Object.keys(S.spring||{}).filter(k=>k>=st).length,doneToday=!!(S.spring||{})[t];
+ let o=`<defs><radialGradient id="pg"><stop offset="0" stop-color="#fff4f7"/><stop offset="1" stop-color="#ff8fb0"/></radialGradient></defs>`;
+ o+=`<g fill="none" stroke="var(--ink)" stroke-width=".9" stroke-linecap="round" opacity=".7"><path d="M8 250 C 80 214, 140 196, 186 146 S 290 64, 352 30"/><path d="M176 156 C 165 135, 158 120, 150 104"/></g>`;
+ BL.forEach(([x,y],f)=>{for(let i=0;i<9;i++){const n=f*9+i,on=n<col,nx=n===col&&dn>=1&&dn<=81&&!doneToday;
+  o+=`<path d="${PET}" transform="translate(${x} ${y}) rotate(${i*40}) scale(.95)" fill="${on?'url(#pg)':'none'}" stroke="${on?'#e46d96':nx?'#ff8fb0':'var(--mute)'}" stroke-width="${nx?1.2:.7}" ${nx?'class="petal-next"':''} opacity="${on?1:nx?1:.55}"/>`}
+  o+=`<circle cx="${x}" cy="${y}" r="2.6" fill="${col>f*9?'#f2b24a':'var(--mute)'}"/>`});
+ $('springSvg').innerHTML=o;
+ const b=$('petalBtn');
+ if(dn<1){$('springStatus').textContent='начнём 21 декабря';$('springMsg').textContent='В самый тёмный день года. Осталось '+(1-dn)+' '+word(1-dn)+'.';b.hidden=true}
+ else if(dn>81){$('springStatus').textContent='весна пришла';$('springMsg').textContent='Раскрашено '+col+' из 81.';b.hidden=true}
+ else{$('springStatus').textContent='день '+dn+' из 81';b.hidden=false;b.disabled=doneToday;b.textContent=doneToday?'сегодняшний лепесток раскрашен':'раскрасить лепесток';
+  $('springMsg').textContent='Раскрашено '+col+' из 81.'+(doneToday?' До завтра.':'')}}
+$('petalBtn').onclick=()=>{S.spring=Object.assign({},S.spring||{});S.spring[today()]=1;save()};
+
+// разделы
+function route(){const v=(location.hash.slice(1)||'home');const id=['home','help','journal'].includes(v)?v:'home';
+ document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+id);
+ document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+id));
+ if(id!=='help')stopHelp();
+ if(id==='help'&&openCard){const c=$(openCard);openCard='';if(c){c.open=true;setTimeout(()=>c.scrollIntoView({block:'start'}),30);return}}
+ scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('sosClose').onclick=()=>{addCare('справилась');$('sosDlg').close()};
+
+render();route();
+
+(async()=>{
+ try{
+  const c=window.claude;if(!c?.use)return;
+  const [d,u]=await Promise.all([c.use('db'),c.use('user')]);
+  if(!d||!u)return;
+  uid=await u.id();if(!uid)return;db=d;
+  const to=setTimeout(()=>{$('saved').textContent='Облако не отвечает, данные на этом устройстве'},10000);
+  const snap=await db.doc('data/users/'+uid+'/state').get();
+  clearTimeout(to);
+  if(snap.exists){const r=snap.data();S={start:r.start||S.start,reasons:[...(r.reasons||[])],days:JSON.parse(JSON.stringify(r.days||{})),spring:Object.assign({},r.spring||{},S.spring||{}),care:Object.assign({},r.care||{},S.care||{}),seen:[r.seen||'',S.seen||''].sort().pop(),returned:[r.returned||'',S.returned||''].sort().pop(),guideSeen:r.guideSeen||S.guideSeen||0,myCare:[...new Set([...(r.myCare||[]),...(S.myCare||[])])]};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  ready=true;render();
+  if(!snap.exists&&(Object.keys(S.days).length||S.reasons.length))save();
+  if(snap.exists&&(Object.keys(S.spring).length>Object.keys(snap.data().spring||{}).length||Object.keys(S.care).length>Object.keys(snap.data().care||{}).length))save();
+  $('saved').textContent='Синхронизировано';
+ }catch(e){$('saved').textContent='Сохраняю на этом устройстве'}
+ finally{checkReturn()}
+})();
+}
+
+{for(const d of document.querySelectorAll('.card.soon')){d.open=false;d.querySelector('summary').addEventListener('click',e=>e.preventDefault());new MutationObserver(()=>{if(d.open)d.open=false}).observe(d,{attributes:true,attributeFilter:['open']})}}
+</script>
+</body>
+</html>
