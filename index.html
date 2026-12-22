@@ -1027,5 +1027,26 @@ render();route();
 
 {for(const d of document.querySelectorAll('.card.soon')){d.open=false;d.querySelector('summary').addEventListener('click',e=>e.preventDefault());new MutationObserver(()=>{if(d.open)d.open=false}).observe(d,{attributes:true,attributeFilter:['open']})}}
 </script>
+<style>
+#inst{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:50;background:rgba(36,22,34,.97);border:1px solid rgba(255,143,176,.45);border-radius:20px;padding:16px 44px 16px 18px;color:#f3ecef;font:300 15px/1.45 Manrope,system-ui,sans-serif;box-shadow:0 10px 40px -10px rgba(255,120,160,.45)}
+#inst b{font-weight:500;color:#ffc9b4}#inst button{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:none;color:#a99ca5;font-size:22px;cursor:pointer}
+#inst[hidden]{display:none}
+</style>
+<div id="inst" hidden role="dialog" aria-label="Установить приложение"><p id="instT" style="margin:0"></p><button id="instX" aria-label="Закрыть">×</button></div>
+<script>
+{if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),and=/Android/.test(ua),ig=/Instagram|FBAN|FBAV/.test(ua),
+  standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ let seen=0;try{seen=+localStorage.getItem('svet-inst')||0}catch(e){}
+ const box=document.getElementById('inst'),t=document.getElementById('instT');let deferred=null;
+ const show=html=>{setTimeout(()=>{if(document.getElementById('sosDlg')?.open)return;t.innerHTML=html;box.hidden=false},20000)};
+ if(!standalone&&Date.now()-seen>3*864e5&&(ios||and)){
+  if(ig)show('Чтобы «Свет внутри» был всегда под рукой, открой его в браузере: нажми <b>⋯</b> вверху справа и выбери <b>Открыть в браузере</b>. Там добавишь его на экран телефона.');
+  else if(ios)show('Добавь «Свет внутри» на экран телефона: нажми <b>Поделиться</b> внизу (квадрат со стрелкой) и выбери <b>На экран «Домой»</b>.');
+ }
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone&&!ig&&Date.now()-seen>3*864e5){show('Добавь «Свет внутри» на экран телефона, чтобы он был под рукой. <button id="instGo" style="position:static;width:auto;height:auto;margin-top:10px;padding:10px 18px;border:1px solid #ff8fb0;border-radius:99px;color:#ff8fb0;font-size:15px">установить</button>');document.getElementById('instGo').onclick=async()=>{deferred.prompt();await deferred.userChoice;box.hidden=true}}});
+ document.getElementById('instX').onclick=()=>{box.hidden=true;try{localStorage.setItem('svet-inst',Date.now())}catch(e){}};
+}
+</script>
 </body>
 </html>
